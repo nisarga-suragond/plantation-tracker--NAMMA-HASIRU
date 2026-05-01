@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "village": { "type": "string" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Plant": {
+      "title": "Plant",
+      "description": "Record of a planted tree/sapling",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "species": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "accuracy": { "type": "number" }
+          }
+        },
+        "status": { "type": "string", "enum": ["alive", "dead", "needs-care"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastMonitoringDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "species", "imageUrl", "location", "status", "createdAt"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Monitoring activity for a plant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "plantId": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["planting", "monitoring", "status-update"] },
+        "status": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "required": ["plantId", "userId", "type", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "plants/{plantId}": {
+      "schema": "Plant",
+      "description": "All plants recorded in the system"
+    },
+    "plants/{plantId}/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "History of monitoring activities for a specific plant"
+    }
+  }
+}

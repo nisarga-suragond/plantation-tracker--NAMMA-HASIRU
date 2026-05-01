@@ -1,0 +1,6 @@
+{
+  "name": "Namma Hasiru – Smart Plantation Tracker",
+  "description": "An eco-friendly mission to track plant growth and survival with AI insights, real-time sync, and location tracking.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": []
+}
